@@ -32,7 +32,8 @@
           "image": "./assets/icons/main.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,

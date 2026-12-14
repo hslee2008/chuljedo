@@ -1,8 +1,16 @@
 import { Image } from "expo-image";
+import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Platform, Pressable, ScrollView, StyleSheet } from "react-native";
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import packageJson from "../../package.json" with { type: "json" };
+import packageJson from "../../../package.json" with { type: "json" };
+import { ArrowUpRight } from "lucide-react-native";
 
 import { ExternalLink } from "@/components/external-link";
 import { ThemedText } from "@/components/themed-text";
@@ -108,16 +116,35 @@ export default function TabTwoScreen() {
             </ExternalLink>
           </Collapsible>
 
-          <Collapsible title="Animations">
-            <ThemedText type="small">
-              This template includes an example of an animated component. The{" "}
-              <ThemedText type="code">
-                src/components/ui/collapsible.tsx
-              </ThemedText>{" "}
-              component uses the powerful{" "}
-              <ThemedText type="code">react-native-reanimated</ThemedText>{" "}
-              library to animate opening this hint.
-            </ThemedText>
+          <Collapsible title="출제도 팀">
+            <View style={{ gap: 14 }}>
+              <ThemedText type="default">
+                출제도는 시험지 분석을 통해 학생들이 자신의 실력을 더욱
+                효과적으로 발휘할 수 있도록 돕기 위해 만들어졌습니다. 단순히
+                문제를 풀고 점수를 확인하는 것을 넘어, 시험지에 담긴 출제 경향과
+                문제 유형을 분석하여 더 나은 학습 전략을 발견하는 것을 목표로
+                합니다.
+              </ThemedText>
+
+              <Pressable
+                onPress={() => router.push("/settings/team")}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  paddingVertical: 12,
+                  paddingHorizontal: 16,
+                  borderRadius: 12,
+                }}
+              >
+                <ThemedText style={{ color: "#208AEF", fontWeight: "600" }}>
+                  팀에 대해 더 알아보기
+                </ThemedText>
+
+                <ArrowUpRight size={18} color="#208AEF" />
+              </Pressable>
+            </View>
           </Collapsible>
         </ThemedView>
         {Platform.OS === "web" && <WebBadge />}
