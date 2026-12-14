@@ -26,12 +26,15 @@ export default function AppTabs() {
           backgroundColor: colors.background,
           borderTopColor: colors.backgroundElement,
         },
+        tabBarLabelPosition: "below-icon",
         tabBarLabelStyle: {
           fontSize: 11,
+          marginTop: 0,
         },
         tabBarIconStyle: {
           marginTop: 2,
-        },
+          marginBottom: 0,
+        }
       }}
     >
       <Tabs.Screen
